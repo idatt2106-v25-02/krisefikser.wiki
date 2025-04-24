@@ -2,8 +2,12 @@
 
 Velkommen til prosjektets dokumentasjon. Bruk lenkene under for å navigere:
 
-## 🔹 Krav og modeller
+## 🔹 Krav 
 - [[Krav]]
+
+
+
+## 🔹 Brukertester / Modeller
 - [[Brukertester og Modeller]]
 
 ## 🔹 System
@@ -12,10 +16,11 @@ Velkommen til prosjektets dokumentasjon. Bruk lenkene under for å navigere:
 - [[Klassediagram]]
 - [[Servertjenester]]
 - [[Databasemodell]]
-- [[Bærekraftanalyse]]
 - [[Kildekode]]
 - [[Installasjon]]
 - [[CI og Testing]]
 - [[Sikkerhet]]
 
 ## 🔹 Bærekraft
+
+- [[Bærekraftanalyse]]
