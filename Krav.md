@@ -1,27 +1,75 @@
-
 # 🧾 Krav
 
-## Funksjonelle krav
-- Bruker skal kunne registrere konto med e-post og passord, samt verifisere via lenke (med støtte for ReCAPTCHA)  
-- Bruker skal kunne logge inn og få tilgang til personlig funksjonalitet  
-- Bruker skal kunne søke etter annonser og innhold, inkludert tilfluktsrom og krisehendelser på interaktivt kart  
-- Bruker skal kunne se og oppdatere beredskapslager for egen husstand  
-- Bruker skal kunne få varslinger (f.eks. utløpsdatoer, nye kriser)  
-- Bruker skal kunne opprette eller bli med i en husstand og se delt beredskapslager  
-- Bruker skal kunne opprette og administrere beredskapsgrupper  
-- Admin-brukere skal kunne opprette, redigere og slette kartinnhold og krisehendelser  
-- Ikke-innloggede brukere skal ha tilgang til kunnskapsartikler og generell informasjon  
+---
 
-## Ikke-funksjonelle krav
-- Systemet skal være responsivt og fungere godt på både mobil og desktop (støtte for moderne nettlesere inkl. Chrome og Firefox)  
-- Systemet skal ha svartid under 2 sekunder for alle vanlige brukeroperasjoner  
-- Systemet skal ha god tilgjengelighet og følge WCAG 2.1-prinsippene for begripelighet og brukervennlighet  
-- Backend skal ha minst 50 % testdekning (unit/integrasjon/E2E), frontend minst 30 % (fortrinnsvis enhetstester)  
-- Applikasjonen skal støtte bruk av Spring Boot og MySQL, med REST-baserte API-er  
-- All kildekode skal versjonskontrolleres med Git og ligge i skolens GitLab  
-- Løsningen skal inkludere CI-pipeline i GitLab som kjører tester og gir testrapporter  
-- All kommunikasjon skal være sikker og beskytte mot OWASP A03:2021 (inkl. XSS og SQL-injection)  
-- Passord skal lagres kryptert (f.eks. med BCrypt), og løsningen skal ha totrinns autentisering for admin  
-- Løsningen skal tilby logging både for feil og debugging, med tydelig skille mellom dem  
+## ✅ Funksjonelle krav
+
+### 👤 Brukerhåndtering
+- Registrere konto med e-post og passord
+- Verifisere konto via bekreftelseslenke sendt på e-post
+- ReCAPTCHA ved registrering
+- Påkrevd godkjenning av personvernerklæring
+- Innlogging med e-post og passord
+- Glemt passord-funksjon
+
+### 🔎 Navigasjon og informasjonsinnhenting
+- Søke etter annonser og innhold
+- Se tilfluktsrom, krisehendelser og møteplasser på interaktivt kart
+- Tilgang til generell informasjon (før, under og etter krise)
+- Lese nyheter og se kontaktinfo (ikke-innlogget bruker)
+
+### 📦 Beredskapslager og husstand
+- Se og oppdatere beredskapslager (med utløpsdatoer, mengde osv.)
+- Motta varsler for utløpsdatoer og behov for påfyll
+- Opprette eller bli med i en husstand
+- Invitere andre til husstand
+- Se og administrere felles beredskapslager
+
+### 🤝 Grupper og samarbeid
+- Opprette beredskapsgrupper og dele ressurser
+- Velge hvilke varer som deles i gruppen
+- Se status på delt beredskapslager
+- Se posisjoner til medlemmer med stedsdeling aktivert
+
+### 🛠️ Admin-funksjonalitet
+- Opprette og redigere posisjoner på kartet (tilfluktsrom, hjertestartere m.m.)
+- Opprette og redigere krisehendelser og scenarioer
+- Opprette gamification-aktiviteter
+- Invitere og administrere admin-brukere
+- 2-trinns autentisering og passordkrav for admin
+
+---
+
+## ⚙️ Ikke-funksjonelle krav
+
+### 📱 Brukervennlighet og tilgjengelighet
+- Systemet skal være responsivt (mobilvennlig og desktop)
+- Brukergrensesnittet skal være i samsvar med WCAG 2.1 (begripelighet)
+- Intuitivt og tilpasset målgruppen
+- Sortering og presentasjon av informasjon skal være tydelig og brukervennlig
+
+### 🚀 Ytelse og skalerbarhet
+- Svartid for vanlige operasjoner skal være under 2 sekunder
+- Systemet skal støtte moderne nettlesere (minst Chrome og Firefox)
+
+### 🛡️ Sikkerhet
+- Passord skal lagres kryptert (f.eks. med BCrypt)
+- Løsningen skal implementere autentisering og autorisering
+- Beskyttelse mot OWASP A03:2021 – Injection (inkl. XSS og SQL injection)
+- Logging av feil og hendelser, skille mellom feil og debug-logg
+
+### 🧪 Testing og CI
+- Minst 50% testdekning på backend (unit/integrasjon/E2E)
+- Minst 30% testdekning på frontend (fortrinnsvis enhetstester)
+- GitLab CI skal kjøre tester og generere testrapporter automatisk
+- Kode skal være strukturert og lett å forstå (god dokumentasjon og bruk av design patterns)
+
+### 📂 Teknisk struktur
+- Kode skal lagres i GitLab (`idatt2106_2025_teamnr`)
+- REST-basert backend med Spring Boot
+- Web-klient bygget som SPA (eks: Vue)
+- Database skal være MySQL (på NTNU-server eller lokalt)
+
+---
 
 [🔙 Tilbake til Dokumentasjonssiden](Home)
