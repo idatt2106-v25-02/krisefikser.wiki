@@ -1,4 +1,3 @@
-
 # 📄 Dokumentasjonsside
 
 Velkommen til prosjektets dokumentasjon. Bruk lenkene under for å navigere:
@@ -7,16 +6,16 @@ Velkommen til prosjektets dokumentasjon. Bruk lenkene under for å navigere:
 - [[Krav]]
 - [[Brukertester og Modeller]]
 
-## 🔹 System og struktur
+## 🔹 System
 - [[Arkitektur]]
 - [[Prosjektstruktur]]
 - [[Klassediagram]]
 - [[Servertjenester]]
 - [[Databasemodell]]
-
-## 🔹 Bærekraft og drift
 - [[Bærekraftanalyse]]
 - [[Kildekode]]
 - [[Installasjon]]
 - [[CI og Testing]]
 - [[Sikkerhet]]
+
+## 🔹 Bærekraft
