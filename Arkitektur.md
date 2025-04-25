@@ -11,3 +11,25 @@ Kartvisning av ressurser (tilfluktsrom, møteplasser, osv.)
 Mulighet for samarbeid i husstander og grupper
 
 Gamification for læring
+
+
+3. 🧱 Overordnet systemarkitektur
+
+  +-------------+          HTTPS           +------------------+
+  |   Bruker    | <----------------------> | Vue SPA (Frontend)|
+  +-------------+                         +--------+---------+
+                                                  |
+                                                  | REST API
+                                                  v
+                                     +-------------------------+
+                                     | Spring Boot (Backend)   |
+                                     +-----------+-------------+
+                                                 |
+                                      JDBC       | JPA
+                                                 v
+                                     +-------------------------+
+                                     | MySQL Database (NTNU)   |
+                                     +-------------------------+
+
+4. 🏗️ Teknisk løsningsarkitektur
+
