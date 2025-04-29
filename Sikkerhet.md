@@ -36,10 +36,6 @@ Krisefikser.app følger OWASP (Open Web Application Security Project) sine beste
 - **Input-validering**: Grundig validering av alle brukerdefinerte inputs før prosessering.
 - **Sanitering av output**: All brukerinput blir sanitert før visning for å forhindre XSS-angrep.
 
-### Infrastruktursikkerhet
-- **HTTPS/TLS**: All kommunikasjon mellom klient og server er kryptert med TLS 1.3.
-- **HTTP-headere**: Implementering av sikkerhetsspesifikke HTTP-headere som Content-Security-Policy, X-XSS-Protection og Strict-Transport-Security.
-
 ## Sikkerhetstesting og vedlikehold
 
 - **Automatiserte sikkerhetstester**: Del av vår CI/CD-pipeline, kjører ved hver kodeendring.
