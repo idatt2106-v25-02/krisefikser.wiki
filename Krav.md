@@ -1,75 +1,110 @@
-# 🧾 Krav
+# Krisefikser.no – Kravspesifikasjon
 
----
+Dette dokumentet beskriver de funksjonelle og ikke-funksjonelle kravene til Krisefikser.no, en webapplikasjon som skal bidra til å øke egenberedskap blant norske innbyggere. Dokumentet er strukturert for onboarding av erfarne utviklere og fungerer som et autoritativt referansedokument for implementering og testing.
 
-## ✅ Funksjonelle krav
+## 1. Teknisk oversikt
 
-### 👤 Brukerhåndtering
-- Registrere konto med e-post og passord
-- Verifisere konto via bekreftelseslenke sendt på e-post
+- Backend: Spring Boot (REST API)
+- Frontend: SPA (Vue anbefalt, men annet rammeverk er tillatt etter enighet)
+- Database: MySQL (lokal eller NTNU-server)
+- Versjonskontroll: GitLab (`https://gitlab.idi.ntnu.no/idatt2106_2025_teamXX`)
+- Testkrav:
+  - Backend: Minimum 50 % dekningsgrad
+  - Frontend: Minimum 30 % dekningsgrad
+- CI: GitLab CI med testkjøring og rapporter
+- Browserstøtte: Chromium og Firefox
+- Tilgjengelighet: WCAG 2.1 – minst prinsipp 1 (begripelig)
+- Sikkerhet: Autentisering, autorisering, OWASP A03:2021-Injection-håndtering
+
+## 2. Funksjonelle krav
+
+Kravene er basert på brukerhistorier med tilhørende akseptansekriterier.
+
+### 2.1 Ikke-innlogget bruker
+
+#### Brukerhistorie: Se tilfluktsrom på kart
+Som ikke-registrert bruker ønsker jeg å kunne se tilfluktsrom på et interaktivt kart slik at jeg raskt kan finne nærmeste trygge plass.
+
+Akseptansekriterier:
+- Bruker ser tilfluktsrom markert i et interaktivt kart
+- Ikoner er forklarende og representativ for funksjonen
+
+#### Brukerhistorie: Se kriseberørt område
+Som bruker ønsker jeg å se hvilke områder som er berørt ved en krise, slik at jeg vet om jeg er i fare.
+
+Akseptansekriterier:
+- Kriseområde vises med fargekoder
+- Brukerposisjon vises hvis stedsdeling er aktivert
+- Kart oppdateres fortløpende
+- Varsel gis hvis bruker berøres
+
+#### Brukerhistorie: Registrere bruker
+Som ny bruker ønsker jeg å registrere en konto for å få tilgang til avansert funksjonalitet.
+
+Akseptansekriterier:
+- Registrering krever gyldig e-post og passord
+- Verifisering via e-postlenke
 - ReCAPTCHA ved registrering
-- Påkrevd godkjenning av personvernerklæring
-- Innlogging med e-post og passord
-- Glemt passord-funksjon
+- Godkjenning av personvernerklæring
 
-### 🔎 Navigasjon og informasjonsinnhenting
-- Søke etter annonser og innhold
-- Se tilfluktsrom, krisehendelser og møteplasser på interaktivt kart
-- Tilgang til generell informasjon (før, under og etter krise)
-- Lese nyheter og se kontaktinfo (ikke-innlogget bruker)
+### 2.2 Registrert bruker
 
-### 📦 Beredskapslager og husstand
-- Se og oppdatere beredskapslager (med utløpsdatoer, mengde osv.)
-- Motta varsler for utløpsdatoer og behov for påfyll
-- Opprette eller bli med i en husstand
-- Invitere andre til husstand
-- Se og administrere felles beredskapslager
+#### Brukerhistorie: Se beredskapslager
+Som registrert bruker ønsker jeg oversikt over mitt beredskapslager, slik at jeg vet hva jeg har og hva jeg mangler.
 
-### 🤝 Grupper og samarbeid
-- Opprette beredskapsgrupper og dele ressurser
-- Velge hvilke varer som deles i gruppen
-- Se status på delt beredskapslager
-- Se posisjoner til medlemmer med stedsdeling aktivert
+Akseptansekriterier:
+- Produkter er gruppert etter type
+- Mengde og utløpsdato vises
+- Lager deles av alle i husstanden
 
-### 🛠️ Admin-funksjonalitet
-- Opprette og redigere posisjoner på kartet (tilfluktsrom, hjertestartere m.m.)
-- Opprette og redigere krisehendelser og scenarioer
-- Opprette gamification-aktiviteter
-- Invitere og administrere admin-brukere
-- 2-trinns autentisering og passordkrav for admin
+#### Brukerhistorie: Redigere beredskapslager
+Som registrert bruker ønsker jeg å kunne legge til og fjerne varer fra lageret, samt oppdatere utløpsdato og mengde.
 
----
+Akseptansekriterier:
+- Bruker kan søke eller legge inn produkt manuelt
+- Lager oppdateres for hele husstanden
+- Endringer vises umiddelbart
 
-## ⚙️ Ikke-funksjonelle krav
+#### Brukerhistorie: Se beredskapsgrad
+Som registrert bruker ønsker jeg å se hvor lenge husholdningen klarer seg basert på lageret.
 
-### 📱 Brukervennlighet og tilgjengelighet
-- Systemet skal være responsivt (mobilvennlig og desktop)
-- Brukergrensesnittet skal være i samsvar med WCAG 2.1 (begripelighet)
-- Intuitivt og tilpasset målgruppen
-- Sortering og presentasjon av informasjon skal være tydelig og brukervennlig
+Akseptansekriterier:
+- Grafisk fremstilling av dager, uker og timer
+- Beregning er basert på registrerte varer
+- Oppdateres dynamisk ved endringer
 
-### 🚀 Ytelse og skalerbarhet
-- Svartid for vanlige operasjoner skal være under 2 sekunder
-- Systemet skal støtte moderne nettlesere (minst Chrome og Firefox)
+#### Brukerhistorie: Få lagerkontrollvarsler
+Som registrert bruker ønsker jeg å få varsler om varer som må sjekkes, slik at jeg holder lageret oppdatert.
 
-### 🛡️ Sikkerhet
-- Passord skal lagres kryptert (f.eks. med BCrypt)
-- Løsningen skal implementere autentisering og autorisering
-- Beskyttelse mot OWASP A03:2021 – Injection (inkl. XSS og SQL injection)
-- Logging av feil og hendelser, skille mellom feil og debug-logg
+Akseptansekriterier:
+- Varsel sendes én uke før utløpsdato
+- Tilgjengelig i tekst, lyd og vibrasjon
+- Knyttet til faktiske lagerdata
 
-### 🧪 Testing og CI
-- Minst 50% testdekning på backend (unit/integrasjon/E2E)
-- Minst 30% testdekning på frontend (fortrinnsvis enhetstester)
-- GitLab CI skal kjøre tester og generere testrapporter automatisk
-- Kode skal være strukturert og lett å forstå (god dokumentasjon og bruk av design patterns)
+### 2.3 Admin-funksjoner
 
-### 📂 Teknisk struktur
-- Kode skal lagres i GitLab (`idatt2106_2025_teamnr`)
-- REST-basert backend med Spring Boot
-- Web-klient bygget som SPA (eks: Vue)
-- Database skal være MySQL (på NTNU-server eller lokalt)
+#### Brukerhistorie: Legge til posisjon i kart
+Som admin ønsker jeg å opprette nye kartmarkører (tilfluktsrom, matstasjoner, osv.).
 
----
+Akseptansekriterier:
+- Admin klikker i kartet eller angir koordinat
+- Kan legge inn type, beskrivelse og åpningstider
+- Visning skjer umiddelbart etter lagring
+- Kun admin har tilgang til redigering
 
-[🔙 Tilbake til Dokumentasjonssiden](Home)
+#### Brukerhistorie: Registrere krisehendelser
+Som admin ønsker jeg å registrere og oppdatere hendelser, inkludert krisenivå og posisjon.
+
+Akseptansekriterier:
+- Hendelse må ha navn, beskrivelse, krisenivå og posisjon
+- Kan oppdateres eller slettes
+- Brukere i nærheten får varsling
+
+## 3. Ikke-funksjonelle krav
+
+- Testbarhet: Backend ≥ 50 %, frontend ≥ 30 %
+- Tilgjengelighet: WCAG 2.1 – begripelighet
+- Sikkerhet: Autentisering og autorisering, samt OWASP A03:2021
+- Persistens: MySQL, initialisert med eksempeldata
+- Plattform: Web SPA, må fungere i Chromium og Firefox
+- Dokumentasjon: README, WIKI, teststrategi
