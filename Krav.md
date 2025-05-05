@@ -108,3 +108,10 @@ Akseptansekriterier:
 - Persistens: MySQL, initialisert med eksempeldata
 - Plattform: Web SPA, må fungere i Chromium og Firefox
 - Dokumentasjon: README, WIKI, teststrategi
+
+
+## Referansedokument
+
+Denne kravspesifikasjonen er basert på 
+[Visjonsdokument 2025 - final.pdf](./Visjonsdokument%202025%20-%20final.pdf).  
+Se denne filen for full kontekst og originale brukerhistorier og mål.
