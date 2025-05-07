@@ -194,4 +194,3 @@ Nye teknologier vurderes etter:
 - Team-kompetanse
 - Vedlikeholdbarhet
 
-All kode og dokumentasjon er tilgjengelig i GitLab med relevante README-filer for oppstart og utvikling.
