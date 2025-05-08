@@ -64,6 +64,8 @@ CI-pipelinen kan man finne ved `.github/workflows/ci.yml` og kjøres automatisk 
 - Push til `main` eller `develop`
 - Pull request mot `main` eller `develop`
 
+I tillegg til vår generelle CI-pipeline, har vi også en egen pipeline for å generere velocity charts, denne finner man på `.github/workflows/velocity_chart.yml`
+
 ## CD
 
 Applikasjonen vår har kontinuerlig distribusjon gjennom `railway`.
