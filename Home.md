@@ -1,4 +1,4 @@
-# ### ## Krisefikser.app
+# Krisefikser.app
 
 ## Om prosjektet
 Krisefikser.app er en webapplikasjon utviklet som en del av emnet IDATT2106 - Systemutvikling med smidig prosjekt ved NTNU. Prosjektet har som mål å øke det generelle egenberedskapsnivået i Norge ved å gjøre det enklere for innbyggere å forberede seg på krisesituasjoner.
