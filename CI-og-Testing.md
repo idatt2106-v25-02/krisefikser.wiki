@@ -47,13 +47,13 @@ I samsvar med kravene i visjonsdokumentet streber vi etter:
 
 Vårt CI system er konfigurert i GitHub actions og inkluderer:
 
-1. Backend CI
+### 1. Backend CI
   - Kjører kodelinting og formatering med Google Java Format
   - Bygger med maven
   - Kjører alle tester med test profil
   - Genererer JaCoCo-rapport som lagres som et artifact
 
-2. Frontend CI
+### 2. Frontend CI
   - Installerer dependencies med PNPM
   - Bygger frontend
   - Kjører linting
