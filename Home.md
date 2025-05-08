@@ -15,9 +15,5 @@ Tilby veiledning og kunnskap om krisehåndtering
 Varsle om pågående hendelser
 Vise ressurskart over tilfluktsrom, hjertestartere og andre nyttige ressurser
 
-# Teamet
-
-
-
 # Produkteiere
 Prosjektet er utviklet i samarbeid med produkteiere fra 1. året masterstudenter i Digital Transformasjon ved NTNU.
