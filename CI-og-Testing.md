@@ -43,6 +43,8 @@ I samsvar med kravene i visjonsdokumentet streber vi etter:
 - Hovedfokus på enhetstester av sentrale vue komponenter som blir hyppig gjenbrukt
 - Kritiske brukerflyter dekkes av E2E-tester
 
+I tillegg til tester har vi satt opp en typesafe REST-api, dette gjør det enkelt å holde frontend og backend i sync, ettersom frontend ikke vil bygge uten at den er oppdatert med OpenAPI-schemaen generert fra backend
+
 ## CI
 
 Vårt CI system er konfigurert i GitHub actions og inkluderer:
