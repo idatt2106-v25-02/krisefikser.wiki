@@ -22,14 +22,15 @@ Krisefikser.app følger OWASP (Open Web Application Security Project) sine beste
 - **E-postverifisering**: Alle nye brukerregistreringer krever verifisering via en engangslenke sendt til brukerens e-post.
 
 ### Token-basert autentisering
-- **JWT (JSON Web Tokens)**: Brukes for autentisering og autorisering av API-forespørsler.
-- **Kort levetid på tokens**: Access tokens utløper etter 15 minutter, mens refresh tokens har en lengre levetid men kan tilbakekalles.
-- **Sikker token-lagring**: Tokens lagres i HTTP-only cookies for å motvirke XSS-angrep.
+- **JWT (JSON Web Tokens)**: Brukes for autentisering autorisering av API-forespørsler.
+- **Kort levetid access tokens**: JWT token som utløper etter 15 minutter. Brukes for å autorisere en bruker mellom frontend og backend.
+- **Lang levetid refresh tokens**: JWT token som utløper etter 30 dager. Brukes for å fornye access tokens. Kan tilbakekalles om en tredjepart har fått tilgang til den.
+- **Refresh token rotation**: Når en bruker fornyer sin access token med en refresh token, får de både en ny access og refresh token. Den gamle refresh token blir slettet. Dette medfører at en refresh token bare kan brukes en gang til å hente en access token.
 
 ## Beskyttelse mot vanlige angrep
 
 ### Menneskelig verifisering
-- **reCAPTCHA v3**: Implementert på registrerings- og innloggingsskjemaer for å forhindre automatiserte angrep.
+- **Cloudflare Turnstile**: Implementert på registrerings- og innloggingsskjemaer for å forhindre automatiserte angrep.
 - **Rate limiting**: Begrensning på antall innloggingsforsøk for å forhindre brute force-angrep.
 
 ### Injeksjonsbeskyttelse
