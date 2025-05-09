@@ -11,7 +11,7 @@ Frontend-applikasjonen følger en komponentbasert arkitektur:
 - Stores: Tilstandshåndtering med Pinia, eksempelvis `authStore`, `userStore`
 - Router: Vue Router med definerte ruter og tilgangskontroll
 - API-klienter: Autogenererte TypeScript-klienter fra OpenAPI-spec
-- Tester: Vitest for enhetstest, Playwright for E2E
+- Tester: Vitest for enhetstest, Cypress for E2E
 
 ### Backend-struktur
 
