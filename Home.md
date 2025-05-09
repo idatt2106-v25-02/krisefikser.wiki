@@ -17,3 +17,17 @@ Vise ressurskart over tilfluktsrom, hjertestartere og andre nyttige ressurser
 
 # Produkteiere
 Prosjektet er utviklet i samarbeid med produkteiere fra 1. året masterstudenter i Digital Transformasjon ved NTNU.
+
+# Teammedlemmer
+
+## Prosess
+Jakob Huuse: Scrum master 
+Kevin Dennis Mazali: Dokumentasjonsansvarlig
+
+## Utvikling
+Conrad Osvik: Backend
+Embret Roås: Fullstack
+Henrik Kvamme: Fullstack
+Jakob Huuse: Backend
+Kaamya Shinde: Frontend
+Shiza Ahmad: Frontend
