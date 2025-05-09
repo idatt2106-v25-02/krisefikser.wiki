@@ -21,13 +21,13 @@ Prosjektet er utviklet i samarbeid med produkteiere fra 1. året masterstudenter
 # Teammedlemmer
 
 ## Prosess
-Jakob Huuse: Scrum master 
-Kevin Dennis Mazali: Dokumentasjonsansvarlig
+* Jakob Huuse: Scrum master 
+* Kevin Dennis Mazali: Dokumentasjonsansvarlig
 
 ## Utvikling
-Conrad Osvik: Backend
-Embret Roås: Fullstack
-Henrik Kvamme: Fullstack
-Jakob Huuse: Backend
-Kaamya Shinde: Frontend
-Shiza Ahmad: Frontend
+* Conrad Osvik: Backend
+* Embret Roås: Fullstack
+* Henrik Kvamme: Fullstack
+* Jakob Huuse: Backend
+* Kaamya Shinde: Frontend
+* Shiza Ahmad: Frontend
