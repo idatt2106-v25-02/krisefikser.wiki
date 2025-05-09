@@ -29,5 +29,6 @@ Prosjektet er utviklet i samarbeid med produkteiere fra 1. året masterstudenter
 * Embret Roås: Fullstack
 * Henrik Kvamme: Fullstack
 * Jakob Huuse: Backend
+* Kevin Dennis Mazali: Backend
 * Kaamya Shinde: Frontend
 * Shiza Ahmad: Frontend
