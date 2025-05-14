@@ -1,17 +1,17 @@
 ## Systemstruktur
 
-Krisefikser.no er implementert som to separate prosjekter som kommuniserer over REST. Denne separasjonen muliggjør uavhengig utvikling og deployment av hver del, noe som har vist seg verdifullt ved for eksempel frontend-oppdateringer uten nedetid på backend-tjenester.
+Krisefikser.no er implementert som to separate prosjekter som kommuniserer over REST. Denne separasjonen muliggjør uavhengig utvikling og utrulling av hver del, noe som har vist seg verdifullt, for eksempel ved frontend-oppdateringer uten nedetid på backend-tjenester.
 
 ### Frontend-struktur
 
 Frontend-applikasjonen følger en komponentbasert arkitektur:
 
-- Komponentbibliotek: Inneholder gjenbrukbare UI-elementer som `Button`, `Card`, og `Modal`
+- Komponentbibliotek: Inneholder gjenbrukbare UI-elementer som `Button`, `Card` og `Modal`
 - Views: Sidekomponenter som `DashboardView`, `InventoryView`
 - Stores: Tilstandshåndtering med Pinia, eksempelvis `useAuthStore`, `useNotificationStore`, `useAccessibilityStore` (implementert med Composition API)
 - Router: Vue Router med definerte ruter og tilgangskontroll
-- API-klienter: Autogenererte TypeScript-klienter fra OpenAPI-spec
-- Tester: Vitest for enhetstest, Cypress for E2E
+- API-klienter: Autogenererte TypeScript-klienter fra OpenAPI-spesifikasjon
+- Tester: Vitest for enhetstester, Cypress for ende-til-ende-tester
 
 ### Backend-struktur
 
@@ -20,18 +20,18 @@ Backend følger en standard lagdelt arkitektur:
 - Controllers: REST-endepunkter (f.eks. `UserController`, `InventoryController`)
 - Services: Forretningslogikk (f.eks. `AuthenticationService`, `InventoryService`, `NotificationWebSocketService`)
 - Repositories: Dataaksess (f.eks. `UserRepository`, `ItemRepository`)
-- Models: Domenemodeller og DTOer
-- Konfigurasjon: Spring Security, JPA oppsett
+- Models: Domenemodeller og DTO-er
+- Konfigurasjon: Spring Security, JPA-oppsett
 - Tester: JUnit med Mockito for enhetstesting
 
-## Implementerte Funksjonaliteter
+## Implementerte funksjonaliteter
 
 ### Autentisering
 
-Implementert JWT-basert autentisering med følgende flyt:
+JWT-basert autentisering er implementert med følgende flyt:
 
 1. Bruker logger inn → mottar access/refresh tokens
-2. Access token brukes i Authorization header
+2. Access token brukes i Authorization-header
 3. Ved utløp → refresh token brukes for nye tokens
 4. Tokens lagres i localStorage
 
@@ -100,13 +100,13 @@ public class NotificationWebSocketService {
 }
 ```
 
-## Teknisk Stack
+## Teknisk stack
 
 ### Frontend
 
 - Vue 3 med Composition API for bedre TypeScript-integrasjon
 - Tailwind CSS for styling (reduserer bundle-størrelse med 60% sammenlignet med Bootstrap)
-- Vite som byggesystem (build-tid redusert fra 60s til 15s)
+- Vite som byggesystem (byggetid redusert fra 60s til 15s)
 
 ### Backend
 
@@ -119,7 +119,7 @@ Spring Boot 3.4 med Java 21 gir oss tilgang til:
 
 ### Database
 
-MySQL valgt basert på følgende kriterier:
+MySQL er valgt basert på følgende kriterier:
 
 - Støtte for komplekse joins i inventar-queries
 - Transaksjonssikkerhet for kritiske operasjoner
@@ -130,15 +130,15 @@ MySQL valgt basert på følgende kriterier:
 
 #### Backend
 
-- JUnit (with Mockito) for unit, controller, and integration tests
-- Run with: `./mvnw test -Dspring.profiles.active=test`
-- **Test coverage:** 77% lines, 58% branches (see JaCoCo report for details)
+- JUnit (med Mockito) for enhets-, controller- og integrasjonstester
+- Kjøres med: `./mvnw test -Dspring.profiles.active=test`
+- **Testdekning:** 77% linjer, 58% grener (se JaCoCo-rapport for detaljer)
 
 #### Frontend
 
-- Vitest for unit tests, Cypress for E2E
-- Run unit tests with: `pnpm test:unit --coverage`
-- **Test coverage:** 7.5% lines/statements (see `/frontend/coverage/index.html` for details)
+- Vitest for enhetstester, Cypress for ende-til-ende-tester
+- Kjør enhetstester med: `pnpm test:unit --coverage`
+- **Testdekning:** 7,5% linjer/statements (se `/frontend/coverage/index.html` for detaljer)
 
 ## Utviklingsprosess
 
@@ -148,28 +148,28 @@ Git-workflow med beskyttede branches:
 
 - Feature branches → Develop → Main
 - Pull requests krever:
-  - Code review
-  - Passerende tester
+  - Kodegjennomgang
+  - Passerte tester
   - Ingen kritiske Sonar-issues
 
-### Kontinuerlig Integrasjon
+### Kontinuerlig integrasjon
 
-CI is handled by GitHub Actions and runs on every push and pull request to `main` and `develop`:
+CI håndteres av GitHub Actions og kjøres på hver push og pull request til `main` og `develop`:
 
 - **Backend:**  
-  - Cleans Maven cache and build artifacts
-  - Formats Java code (auto-committed if needed)
-  - Runs all tests and generates a JaCoCo coverage report (`mvn -Dspring.profiles.active=test clean verify jacoco:report`)
-  - Uploads the coverage report as an artifact
+  - Renser Maven-cache og bygde artefakter
+  - Formaterer Java-kode (auto-committes ved behov)
+  - Kjører alle tester og genererer JaCoCo-dekningsrapport (`mvn -Dspring.profiles.active=test clean verify jacoco:report`)
+  - Laster opp dekningsrapport som artifact
 
 - **Frontend:**  
-  - Cleans node modules and build artifacts
-  - Installs dependencies with pnpm
-  - Builds the frontend
-  - Runs ESLint for code quality
-  - Runs all unit tests with Vitest
+  - Renser node_modules og bygde artefakter
+  - Installerer avhengigheter med pnpm
+  - Bygger frontend
+  - Kjører ESLint for kodekvalitet
+  - Kjører alle enhetstester med Vitest
 
-Artifacts (like the backend coverage report) are retained for 7 days.
+Artifacts (som backend-dekningsrapporten) beholdes i 7 dager.
 
 ### Kodekvalitet
 
@@ -181,13 +181,13 @@ Automatiserte sjekker inkluderer:
 
 ## Prosjektkrav
 
-### Tekniske Krav
+### Tekniske krav
 
 - REST API dokumentert med OpenAPI
-- Frontend/Backend separasjon
+- Separasjon mellom frontend og backend
 - SQL-database med migrasjoner
 - Minimum testdekning
-- CI/CD pipeline
+- CI/CD-pipeline
 
 ### Teknologivalg
 
@@ -195,5 +195,5 @@ Nye teknologier vurderes etter:
 
 - Kompatibilitet med eksisterende stack
 - Påvirkning på byggeprosess
-- Team-kompetanse
+- Teamets kompetanse
 - Vedlikeholdbarhet
