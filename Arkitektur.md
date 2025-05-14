@@ -128,16 +128,17 @@ MySQL valgt basert på følgende kriterier:
 
 ### Testing
 
-Testdekning med konkrete tall:
+#### Backend
 
-- Backend: 50% total dekning
-  - Controllers: 80%
-  - Services: 70%
-  - Repositories: 90%
-- Frontend: 30% total dekning
-  - Components: 60%
-  - Stores: 50%
-  - Utils: 40%
+- JUnit (with Mockito) for unit, controller, and integration tests
+- Run with: `./mvnw test -Dspring.profiles.active=test`
+- **Test coverage:** 77% lines, 58% branches (see JaCoCo report for details)
+
+#### Frontend
+
+- Vitest for unit tests, Cypress for E2E
+- Run unit tests with: `pnpm test:unit --coverage`
+- **Test coverage:** 7.5% lines/statements (see `/frontend/coverage/index.html` for details)
 
 ## Utviklingsprosess
 
