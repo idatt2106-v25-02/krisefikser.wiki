@@ -7,7 +7,7 @@ Dette dokumentet beskriver servertjenestene som utgjør backend-løsningen i Kri
 
 - **Språk og rammeverk:** Java 21 + Spring Boot 3.x
 - **Byggesystem:** Maven
-- **Databaseløsning:** MySQL (hostet av NTNU)
+- **Databaseløsning:** MySQL
 - **Arkitektur:** Lagdelt arkitektur (Controller → Service → Repository)
 - **API-stil:** REST
 - **Persistens:** JPA/Hibernate
