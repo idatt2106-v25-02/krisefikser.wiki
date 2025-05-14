@@ -154,23 +154,22 @@ Git-workflow med beskyttede branches:
 
 ### Kontinuerlig Integrasjon
 
-GitLab CI pipeline kjører:
+CI is handled by GitHub Actions and runs on every push and pull request to `main` and `develop`:
 
-```yaml
-stages:
-  - test
-  - build
-  - deploy
+- **Backend:**  
+  - Cleans Maven cache and build artifacts
+  - Formats Java code (auto-committed if needed)
+  - Runs all tests and generates a JaCoCo coverage report (`mvn -Dspring.profiles.active=test clean verify jacoco:report`)
+  - Uploads the coverage report as an artifact
 
-test:
-  script:
-    - ./mvnw test
-    - pnpm test
+- **Frontend:**  
+  - Cleans node modules and build artifacts
+  - Installs dependencies with pnpm
+  - Builds the frontend
+  - Runs ESLint for code quality
+  - Runs all unit tests with Vitest
 
-build:
-  script:
-    - docker build -t krisefikser .
-```
+Artifacts (like the backend coverage report) are retained for 7 days.
 
 ### Kodekvalitet
 
