@@ -65,7 +65,6 @@ java -jar target/krisefikser-backend.jar
 
 - **JWT bør settes i HttpOnly-cookie** for å følge beste praksis og dokumentasjon.
 - **2FA bør håndheves eksplisitt** på alle admin-endepunkter.
-- **Rate limiting** bør vurderes implementert for sensitive endepunkter.
 - **Endepunkt-navn:** Noen endepunkter har litt annen URL-struktur i kode enn i dokumentasjon. Vurder å harmonisere for konsistens.
 
 
