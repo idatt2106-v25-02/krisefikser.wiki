@@ -16,42 +16,6 @@ Dette dokumentet beskriver servertjenestene som utgjør backend-løsningen i Kri
 - **CI/CD:** GitLab CI med testkjøring og Jacoco-dekning
 - **Logging:** Slf4j/Logback
 
-## REST-endepunkter
-
-Backend tilbyr en rekke REST-endepunkter som dekker funksjonaliteten for både ikke-registrerte og registrerte brukere:
-
-### Ikke-registrerte brukere
-
-- `GET /api/shelters`: Finn tilfluktsrom i nærområdet
-- `GET /api/crises` *(eller `/api/scenarios` i kode)*: Se kriseområder og status
-- `GET /api/articles`: Les nyheter
-- `POST /api/auth/register`: Opprett bruker
-- `POST /api/auth/login`: Logg inn
-- `POST /api/auth/verify-email`: Verifiser e-post
-- `POST /api/auth/request-password-reset`: Be om tilbakestilling
-- `POST /api/auth/complete-password-reset`: Nullstill passord
-
-### Registrerte brukere
-
-- `GET /api/inventory` *(eller `/api/item/food` og `/api/item/checklist` i kode)*: Hent husstandens beredskapslager
-- `POST /api/item/food`: Legg til varer
-- `DELETE /api/item/food/{id}`: Fjern varer
-- `GET /api/readiness` *(eller `/api/item/summary`)*: Se beredskapsgrad
-- `GET /api/map/meetingpoint` *(eller `/api/map-points`)*: Se møteplasser
-- `GET /api/map/home`: Se hjemmeadresse i kart
-- `GET /api/group` *(eller `/api/household` og `/api/household/member`)*: Se beredskapsgruppe
-- `POST /api/group` *(eller `/api/household/invite`)*: Opprett gruppe / inviter medlemmer
-- `GET /api/user/position`: Se posisjon til andre i sanntid (med samtykke)
-- `POST /api/reflection`: Lagre refleksjoner etter krise
-
-### Admin-tjenester
-
-- `POST /api/map-point`: Legg til posisjon i kart
-- `POST /api/scenario`: Opprett krisescenario
-- `POST /api/gamification` *(hvis implementert)*
-- `POST /api/auth/invite/admin`: Inviter ny admin
-- **Alle admin-endepunkter krever admin-rolle. 2FA er støttet, men må sjekkes at det håndheves på alle relevante endepunkter.**
-
 ## Database
 
 Løsningen benytter MySQL og er strukturert med følgende kjerne-tabeller (JPA-entiteter):
