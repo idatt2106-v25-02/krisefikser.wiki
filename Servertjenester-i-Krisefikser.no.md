@@ -1,4 +1,3 @@
-# Servertjenester i Krisefikser.no
 
 ## Oversikt
 
