@@ -178,7 +178,6 @@ Automatiserte sjekker inkluderer:
 
 - ESLint med TypeScript
 - Prettier for formatering
-- SonarQube for statisk kodeanalyse
 - Checkstyle for Java
 
 ## Prosjektkrav
