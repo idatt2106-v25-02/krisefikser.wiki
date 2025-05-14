@@ -8,7 +8,7 @@ Frontend-applikasjonen følger en komponentbasert arkitektur:
 
 - Komponentbibliotek: Inneholder gjenbrukbare UI-elementer som `Button`, `Card`, og `Modal`
 - Views: Sidekomponenter som `DashboardView`, `InventoryView`
-- Stores: Tilstandshåndtering med Pinia, eksempelvis `authStore`, `userStore`
+- Stores: Tilstandshåndtering med Pinia, eksempelvis `useAuthStore`, `useNotificationStore`, `useAccessibilityStore` (implementert med Composition API)
 - Router: Vue Router med definerte ruter og tilgangskontroll
 - API-klienter: Autogenererte TypeScript-klienter fra OpenAPI-spec
 - Tester: Vitest for enhetstest, Cypress for E2E
@@ -18,7 +18,7 @@ Frontend-applikasjonen følger en komponentbasert arkitektur:
 Backend følger en standard lagdelt arkitektur:
 
 - Controllers: REST-endepunkter (f.eks. `UserController`, `InventoryController`)
-- Services: Forretningslogikk (f.eks. `AuthenticationService`, `InventoryService`)
+- Services: Forretningslogikk (f.eks. `AuthenticationService`, `InventoryService`, `NotificationWebSocketService`)
 - Repositories: Dataaksess (f.eks. `UserRepository`, `ItemRepository`)
 - Models: Domenemodeller og DTOer
 - Konfigurasjon: Spring Security, JPA oppsett
@@ -33,7 +33,7 @@ Implementert JWT-basert autentisering med følgende flyt:
 1. Bruker logger inn → mottar access/refresh tokens
 2. Access token brukes i Authorization header
 3. Ved utløp → refresh token brukes for nye tokens
-4. Tokens lagres i localStorage med sikre flagg
+4. Tokens lagres i localStorage
 
 Eksempel på token-struktur:
 
@@ -47,21 +47,14 @@ Eksempel på token-struktur:
 
 ### Tilstandshåndtering
 
-Frontend bruker Pinia stores med følgende struktur:
+Frontend bruker Pinia stores implementert med Composition API:
 
 ```typescript
-// authStore.ts
-export const useAuthStore = defineStore("auth", {
-  state: () => ({
-    user: null,
-    tokens: null,
-  }),
-  actions: {
-    async login(credentials) {
-      // Implementasjon
-    },
-  },
-});
+// useAuthStore.ts
+export const useAuthStore = defineStore('auth', () => {
+  // State og actions implementert med ref/computed
+  // ...
+})
 ```
 
 ### Datalagring
@@ -72,26 +65,38 @@ Repository-mønsteret er implementert med Spring Data JPA:
 @Repository
 public interface UserRepository extends JpaRepository<User, UUID> {
     Optional<User> findByEmail(String email);
-    List<User> findByHouseholdId(UUID householdId);
+    boolean existsByEmail(String email);
+    List<User> findByRolesName(Role.RoleType rolesName);
 }
 ```
 
 ### Sanntidskommunikasjon
 
-WebSocket-implementasjon for hendelser som krever umiddelbar oppdatering:
+Sanntidsoppdateringer håndteres med WebSocket og STOMP:
 
 ```typescript
-// Frontend
-const socket = new WebSocket(WS_URL)
-socket.onmessage = (event) => {
-  const notification = JSON.parse(event.data)
-  notificationStore.add(notification)
-}
+// Frontend (NotificationService)
+await webSocket.subscribe<NotificationResponse>(
+  `/user/${userEmail}/queue/notifications`,
+  (notification) => {
+    notificationStore.addNotification(notification)
+    // TTS hvis aktivert
+  }
+)
+```
 
-// Backend
-@MessageMapping("/notifications")
-public void handleNotification(Notification notification) {
-    messagingTemplate.convertAndSend("/topic/notifications", notification);
+```java
+// Backend (NotificationWebSocketService)
+@Service
+public class NotificationWebSocketService {
+  private final SimpMessagingTemplate messagingTemplate;
+
+  public void sendNotification(User user, NotificationResponse notificationResponse) {
+    messagingTemplate.convertAndSendToUser(
+        user.getEmail(),
+        "/queue/notifications",
+        notificationResponse);
+  }
 }
 ```
 
@@ -193,4 +198,3 @@ Nye teknologier vurderes etter:
 - Påvirkning på byggeprosess
 - Team-kompetanse
 - Vedlikeholdbarhet
-
