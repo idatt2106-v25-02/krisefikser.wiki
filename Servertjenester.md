@@ -39,8 +39,7 @@ Alle entiteter er mappet med JPA og koblet med `@ManyToOne`/`@OneToMany` der rel
   - **Merk:** Per nå returneres JWT i response-body, ikke i HttpOnly-cookie. Dette bør vurderes endret for å følge beste praksis og dokumentasjon.
 - Sensitive admin-funksjoner er sikret med:
   - Rollebasert tilgangskontroll (`@PreAuthorize`)
-  - To-trinns autentisering (2FA) er støttet, men må sjekkes at det håndheves på alle relevante endepunkter.
-  - **Rate-limiting:** Dokumentert, men ikke eksplisitt implementert i kodebasen per nå.
+  - To-trinns autentisering (2FA) er støttet
 - OWASP A03:2021 (Injection) er dekket via:
   - Inputvalidering
   - Prepared statements med JPA
