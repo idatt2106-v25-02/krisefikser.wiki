@@ -44,27 +44,4 @@ Alle entiteter er mappet med JPA og koblet med `@ManyToOne`/`@OneToMany` der rel
   - Inputvalidering
   - Prepared statements med JPA
 
-## Testing og kvalitet
-
-- Enhetstester (JUnit + Mockito) for Services og Controllers
-- Integrasjonstester for viktige API-er
-- CI-pipeline kjører tester automatisk ved hver push
-- Jacoco-rapport genereres med minst **50% testdekning**
-- Eksempel på `gitlab-ci.yml` finnes i prosjektets repo
-
-## Distribusjon og oppstart
-
-Serverdelen pakkes som kjørbar `.jar`-fil via `mvn package`. Kan startes med:
-
-```bash
-java -jar target/krisefikser-backend.jar
-```
-
-## Avvik og forbedringspunkter
-
-- **JWT bør settes i HttpOnly-cookie** for å følge beste praksis og dokumentasjon.
-- **2FA bør håndheves eksplisitt** på alle admin-endepunkter.
-- **Endepunkt-navn:** Noen endepunkter har litt annen URL-struktur i kode enn i dokumentasjon. Vurder å harmonisere for konsistens.
-
-
 [🔙 Tilbake til Dokumentasjonssiden](Home)
