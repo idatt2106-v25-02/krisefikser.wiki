@@ -106,16 +106,14 @@ public class NotificationWebSocketService {
 
 - Vue 3 med Composition API for bedre TypeScript-integrasjon
 - Tailwind CSS for styling (reduserer bundle-størrelse med 60% sammenlignet med Bootstrap)
-- Vite som byggesystem (byggetid redusert fra 60s til 15s)
+- Vite som byggesystem
 
 ### Backend
 
 Spring Boot 3.4 med Java 21 gir oss tilgang til:
 
-- Virtual Threads for bedre skalerbarhet
 - Pattern Matching for switch
 - Record Patterns
-- Structured Concurrency
 
 ### Database
 
