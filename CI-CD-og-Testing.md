@@ -70,9 +70,7 @@ I tillegg til vår generelle CI-pipeline, har vi også en egen pipeline for å g
 
 ## CD
 
-Applikasjonen vår har kontinuerlig distribusjon gjennom `railway`.
+Applikasjonen vår har kontinuerlig distribusjon gjennom `Railway`. Plattformen er integrert med en _webhook_ som er koblet til vårt repository, og denne varsler om ny release. Ved hver nye release bygger `Railway` både backend og frontend ut ifra deres respektive _Docker-filer_ som ligger henholdsvis i roten av frontend og backend mappene. Siden vi bruker miljøvariabler for å konfigurere tilkobling av backend, kan vi både kjøre frontend og backend lokalt, og i `railway`, uten problemer.
 
-
-Strategi for kontinuerlig integrasjon og testing.
 
 [🔙 Tilbake til Dokumentasjonssiden](Home)
